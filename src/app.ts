@@ -5,6 +5,7 @@ import express, {
 } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import globalErrorHandler, { notFoundHandler } from "./middleware/globalErrorHandler";
 const app: Application = express();
 
 const corsOptions = {
@@ -24,5 +25,10 @@ app.get("/", (req: Request, res: Response) => {
     author: "dear Mahmud",
   });
 });
+
+
+
+app.use(notFoundHandler);
+app.use(globalErrorHandler);
 
 export default app;
