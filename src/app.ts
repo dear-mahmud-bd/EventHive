@@ -6,6 +6,7 @@ import express, {
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import globalErrorHandler, { notFoundHandler } from "./middleware/globalErrorHandler";
+import router from "./routes";
 const app: Application = express();
 
 const corsOptions = {
@@ -26,7 +27,7 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
-
+app.use("/api/v1", router);
 
 app.use(notFoundHandler);
 app.use(globalErrorHandler);

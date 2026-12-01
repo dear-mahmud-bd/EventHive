@@ -13,8 +13,10 @@ const auth = (...roles: Role[]): RequestHandler => {
       throw new AppError(401, "Authentication token is required");
     }
 
-    // Bearer <token> 
-    const token = header.startsWith("Bearer ") ? header.split(" ")[1] : header.trim();
+    // Bearer <token>
+    const token = header.startsWith("Bearer ")
+      ? header.split(" ")[1]
+      : header.trim();
 
     if (!token) {
       throw new AppError(401, "Authentication token is required");
@@ -22,7 +24,10 @@ const auth = (...roles: Role[]): RequestHandler => {
 
     let decoded: string | jwt.JwtPayload;
     try {
-      decoded = jwt.verify(token as string, config.jwtSecret as string);
+      decoded = jwt.verify(
+        token as string,
+        config.jwtSecret as string,
+      ) as JwtPayload;
     } catch {
       throw new AppError(401, "Invalid or expired token");
     }
@@ -30,6 +35,7 @@ const auth = (...roles: Role[]): RequestHandler => {
     if (
       typeof decoded === "string" ||
       typeof decoded.id !== "number" ||
+      typeof decoded.email !== "string" ||
       (decoded.role !== "attendee" && decoded.role !== "organizer")
     ) {
       throw new AppError(401, "Invalid token payload");
@@ -42,7 +48,7 @@ const auth = (...roles: Role[]): RequestHandler => {
       );
     }
 
-    req.user = { id: decoded.id, role: decoded.role };
+    req.user = { id: decoded.id, email: decoded.email, role: decoded.role };
     next();
   };
 };

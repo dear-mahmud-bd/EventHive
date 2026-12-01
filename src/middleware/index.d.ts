@@ -8,15 +8,19 @@ declare global {
   }
 }
 
-// import type { Role } from "../types";
+/* 
+import type { Role } from "../types";
 
-// declare global {
-//   namespace Express {
-//     interface Request {
-//       user?: {
-//         id: number;
-//         role: Role;
-//       };
-//     }
-//   }
-// }
+declare global {
+  namespace Express {
+    interface Request {
+      user?: {
+        id: number;
+        email: string;
+        role: Role;
+      };
+    }
+  }
+}
+
+ */
