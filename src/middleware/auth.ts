@@ -4,8 +4,7 @@ import { AppError } from "../utils/AppError";
 import type { Role } from "../types";
 import config from "../config";
 
-// auth()                    -> je kono logged-in user
-// auth(USER_ROLE.organizer) -> shudhu organizer
+
 const auth = (...roles: Role[]): RequestHandler => {
   return (req, res, next) => {
     const header = req.headers.authorization;
@@ -13,7 +12,7 @@ const auth = (...roles: Role[]): RequestHandler => {
       throw new AppError(401, "Authentication token is required");
     }
 
-    // Bearer <token>
+    // Bearer <token> or just <token>
     const token = header.startsWith("Bearer ")
       ? header.split(" ")[1]
       : header.trim();

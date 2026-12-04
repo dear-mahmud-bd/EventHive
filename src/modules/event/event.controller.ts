@@ -92,7 +92,7 @@ const deleteEvent = async (req: Request, res: Response, next: NextFunction) => {
       statusCode: 200,
       success: true,
       message: "Event deleted successfully",
-      data: result,
+      data: null,
     });
   } catch (error) {
     next(error);
