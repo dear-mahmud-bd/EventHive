@@ -1,4 +1,4 @@
-import { pool } from "../../db/index.";
+import { pool } from "../../db";
 import { AppError } from "../../utils/AppError";
 import type { CreateBookingPayload } from "./booking.validation";
 

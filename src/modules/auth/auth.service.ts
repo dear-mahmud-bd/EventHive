@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { AppError } from "../../utils/AppError";
 import type { LoginPayload, SignupPayload } from "./auth.validation";
-import { pool } from "../../db/index.";
+import { pool } from "../../db";
 import config from "../../config";
 
 const signupUserIntoDB = async (payload: SignupPayload) => {

@@ -1,8 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { authService } from "./auth.service";
 import sendResponse from "../../utils/sendResponse";
-import { success } from "zod/v4/mini";
-import ne from "zod/v4/locales/ne.js";
 
 const signup = async (req: Request, res: Response, next: NextFunction) => {
   try {

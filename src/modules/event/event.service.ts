@@ -1,5 +1,5 @@
 import type { PoolClient } from "pg";
-import { pool } from "../../db/index.";
+import { pool } from "../../db";
 import { AppError } from "../../utils/AppError";
 import type {
   CreateEventPayload,
