@@ -6,7 +6,7 @@ Event & ticket booking backend with seat-count inventory and role-based access (
 
 - **Live API:** https://event-hive-six-gold.vercel.app/
 - **GitHub:** https://github.com/dear-mahmud-bd/EventHive
-- **Interview Video:** https://drive.google.com/... 
+- **Interview Video:** https://drive.google.com/drive/folders/1vl4nXGmsFmJo2VFdXcZ_LFZpc2b3dbVI?usp=sharing
 
 ## 🛠️ Tech Stack
 
@@ -57,25 +57,25 @@ Base URL: `/api/v1`. Protected routes accept `Authorization: Bearer <token>` or 
 | # | Method | Endpoint | Access | Description |
 |---|---|---|---|---|
 | * | GET | `/` | Public | Health check. Confirms the API is running (this route is outside `/api/v1`) |
-| 1 | POST | `/auth/signup` | Public | Register a new user as `attendee` (default) or `organizer`. Returns the user without the password |
-| 2 | POST | `/auth/login` | Public | Log in with email and password. Returns a JWT token and basic user info |
+| 1 | POST | `/api/v1/auth/signup` | Public | Register a new user as `attendee` (default) or `organizer`. Returns the user without the password |
+| 2 | POST | `/api/v1/auth/login` | Public | Log in with email and password. Returns a JWT token and basic user info |
 
 ### 🔹 Events
 
 | # | Method | Endpoint | Access | Description |
 |---|---|---|---|---|
-| 3 | POST | `/events` | Organizer | Create a new event. `organizer_id` is taken from the token and `available_seats` starts equal to `total_seats` |
-| 4 | GET | `/events?search=` | Public | List all events, newest first. Optional `search` matches title or description (case-insensitive) |
-| 5 | GET | `/events/:id` | Public | Get a single event along with its organizer details |
-| 6 | PATCH | `/events/:id` | Owner organizer | Update only the provided fields. Changing `total_seats` recalculates `available_seats` and is rejected if it is lower than the tickets already sold |
-| 7 | DELETE | `/events/:id` | Owner organizer | Delete an event. Blocked if the event has any confirmed bookings |
+| 3 | POST | `/api/v1/events` | Organizer | Create a new event. `organizer_id` is taken from the token and `available_seats` starts equal to `total_seats` |
+| 4 | GET | `/api/v1/events?search=` | Public | List all events, newest first. Optional `search` matches title or description (case-insensitive) |
+| 5 | GET | `/api/v1/events/:id` | Public | Get a single event along with its organizer details |
+| 6 | PATCH | `/api/v1/events/:id` | Owner organizer | Update only the provided fields. Changing `total_seats` recalculates `available_seats` and is rejected if it is lower than the tickets already sold |
+| 7 | DELETE | `/api/v1/events/:id` | Owner organizer | Delete an event. Blocked if the event has any confirmed bookings |
 
 ### 🔹 Bookings
 
 | # | Method | Endpoint | Access | Description |
 |---|---|---|---|---|
-| 8 | POST | `/bookings` | Attendee / Organizer | Book tickets for an event. Validates seat availability, calculates `total_price`, and rejects organizers booking their own event or events that have already passed |
-| 9 | GET | `/bookings` | Authenticated | List the logged-in user's own bookings with event details, newest first |
-| 10 | PATCH | `/bookings/:id/cancel` | Booking owner | Cancel your own booking and return the tickets to the event's available seats. Not allowed after the event has started |
+| 8 | POST | `/api/v1/bookings` | Attendee / Organizer | Book tickets for an event. Validates seat availability, calculates `total_price`, and rejects organizers booking their own event or events that have already passed |
+| 9 | GET | `/api/v1/bookings` | Authenticated | List the logged-in user's own bookings with event details, newest first |
+| 10 | PATCH | `/api/v1/bookings/:id/cancel` | Booking owner | Cancel your own booking and return the tickets to the event's available seats. Not allowed after the event has started |
 
 
